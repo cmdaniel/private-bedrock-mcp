@@ -9,7 +9,8 @@ permissions:
 
 jobs:
   mcp:
-    runs-on: ubuntu-latest
+    # Match AL2023's Python version on a runner that still ships it.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
