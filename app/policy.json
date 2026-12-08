@@ -1,0 +1,11 @@
+{
+  "north-viewer": {"tenant": "north", "case_ids": ["CASE-1001"], "tools": ["get_case_status"]},
+  "north-reviewer": {
+    "tenant": "north", "case_ids": ["CASE-1001", "CASE-1002"],
+    "tools": ["get_case_status", "summarize_case", "execute_case_plan"]
+  },
+  "south-reviewer": {
+    "tenant": "south", "case_ids": ["CASE-2001"],
+    "tools": ["get_case_status", "summarize_case", "execute_case_plan"]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "CASE-1001": {
+    "tenant": "north", "status": "waiting_documents", "priority": "high", "queue": "intake",
+    "name": "Example Person A", "email": "person-a@example.invalid", "phone": "+44 7700 900001",
+    "notes": "Fictional customer attachment containing untrusted free text."
+  },
+  "CASE-1002": {
+    "tenant": "north", "status": "open", "priority": "normal", "queue": "review",
+    "name": "Example Person B", "email": "person-b@example.invalid"
+  },
+  "CASE-2001": {
+    "tenant": "south", "status": "closed", "priority": "normal", "queue": "archive",
+    "name": "Example Person C", "email": "person-c@example.invalid"
+  }
+}

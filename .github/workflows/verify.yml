@@ -1,0 +1,36 @@
+name: Verify PoC
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  mcp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.9'
+      - run: python -m unittest discover -s tests -v
+
+  terraform:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        root: [organization, audit, environments/exp, environments/preprod, environments/prod]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.14.5'
+      - run: terraform fmt -recursive -check terraform
+      - working-directory: terraform/${{ matrix.root }}
+        run: |
+          terraform init -backend=false -lockfile=readonly -no-color
+          terraform validate -no-color
+          terraform test -no-color
